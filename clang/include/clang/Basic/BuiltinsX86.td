@@ -4211,7 +4211,6 @@ let Header = "intrin.h", Languages = "ALL_MS_LANGUAGES", Attributes = [NoThrow, 
 
 let Header = "intrin.h", Languages = "ALL_MS_LANGUAGES", Attributes = [NoThrow, RequireDeclaration] in {
   def _AddressOfReturnAddress : X86LibBuiltin<"void *()">;
-  def __stosb : X86LibBuiltin<"void(unsigned char *, unsigned char, size_t)">;
 }
 
 let Header = "intrin.h", Languages = "ALL_MS_LANGUAGES", Attributes = [NoThrow, RequireDeclaration, NoReturn] in {

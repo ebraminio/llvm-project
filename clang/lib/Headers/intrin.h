@@ -113,7 +113,6 @@ unsigned __int64 __readmsr(unsigned long);
 unsigned __int64 __readpmc(unsigned long);
 unsigned long __segmentlimit(unsigned long);
 void __sidt(void *);
-void __stosb(unsigned char *, unsigned char, size_t);
 void __stosd(unsigned long *, unsigned long, size_t);
 void __stosw(unsigned short *, unsigned short, size_t);
 void __svm_clgi(void);
@@ -243,6 +242,14 @@ __int64 _mul128(__int64, __int64, __int64 *);
 \*----------------------------------------------------------------------------*/
 
 #if defined(__i386__) || (defined(__x86_64__) && !defined(__arm64ec__))
+static __inline__ void __DEFAULT_FN_ATTRS __stosb(unsigned char *__dst,
+                                                  unsigned char __val,
+                                                  size_t __n) {
+  __asm__ __volatile__("rep stosb"
+                       : "+D"(__dst), "+c"(__n)
+                       : "a"(__val)
+                       : "memory");
+}
 static __inline__ void __DEFAULT_FN_ATTRS __movsb(unsigned char *__dst,
                                                   unsigned char const *__src,
                                                   size_t __n) {
